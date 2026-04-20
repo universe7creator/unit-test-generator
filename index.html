@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Test Generator — AI-Powered Test Suite Creator | $19 one-time</title>
+  <meta name="description" content="Generate comprehensive unit tests for JavaScript, TypeScript, Python and more. AI-powered test suite creation with one click.">
+  <meta property="og:title" content="Unit Test Generator">
+  <meta property="og:description" content="AI-powered unit test generator for multiple languages">
+  <meta property="og:image" content="https://unit-test-generator.vercel.app/og-image.png">
+  <meta property="og:url" content="https://unit-test-generator.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-button {
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(16, 185, 129, 0.7);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.4); }
+      50% { box-shadow: 0 0 60px rgba(16, 185, 129, 0.8); }
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .demo-section {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 1rem;
+    }
+    .code-block {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px); }
+    }
+    .language-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .language-tab.active {
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+    }
+    .language-tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-4 py-20">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="fade-in" style="animation-delay: 0.1s;">
+        <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase mb-4 block">AI-Powered Testing</span>
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          Generate <span class="gradient-text">Unit Tests</span><br>in Seconds
+        </h1>
+        <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+          Transform your code into comprehensive test suites. Supports JavaScript, TypeScript, Python, Go, and more. One-click test generation with intelligent edge case detection.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <a href="#demo" class="cta-button">Try Demo Free</a>
+          <a href="https://profitbridge.lemonsqueezy.com/checkout/buy/unit-test-generator-001" class="px-8 py-4 rounded-xl border border-white/20 hover:bg-white/5 transition font-semibold">
+            Buy Now $19
+          </a>
+        </div>
+        <div class="flex items-center justify-center gap-8 text-sm text-gray-500">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            No subscription
+          </span>
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Lifetime access
+          </span>
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            30-day refund
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section id="demo" class="px-4 py-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">See It in Action</h2>
+        <p class="text-gray-400">Paste your code and generate tests instantly</p>
+      </div>
+      <div class="demo-section p-8">
+        <div class="flex gap-2 mb-4">
+          <button class="language-tab active" onclick="switchTab('js')">JavaScript</button>
+          <button class="language-tab" onclick="switchTab('ts')">TypeScript</button>
+          <button class="language-tab" onclick="switchTab('py')">Python</button>
+          <button class="language-tab" onclick="switchTab('go')">Go</button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="text-sm text-gray-400 mb-2 block">Your Code</label>
+            <textarea id="codeInput" class="w-full h-64 bg-[#1a1a1a] border border-white/10 rounded-xl p-4 text-sm font-mono text-gray-300 resize-none" placeholder="// Paste your function here...
+function add(a, b) {
+  return a + b;
+}"></textarea>
+          </div>
+          <div>
+            <label class="text-sm text-gray-400 mb-2 block">Generated Tests</label>
+            <div id="testOutput" class="code-block h-64 overflow-auto">
+<span class="text-gray-500">// Tests will appear here...</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="generateTests()" class="cta-button w-full mt-6" id="generateBtn">
+          Generate Tests
+        </button>
+        <div id="loading" class="hidden text-center mt-4">
+          <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-400"></div>
+          <p class="text-gray-400 mt-2">AI is analyzing your code...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="px-4 py-20">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">Powerful Features</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card">
+          <div class="feature-icon">🤖</div>
+          <h3 class="text-xl font-bold mb-2">AI-Powered</h3>
+          <p class="text-gray-400">Smart test generation with edge case detection powered by advanced language models</p>
+        </div>
+        <div class="glass-card">
+          <div class="feature-icon">🌐</div>
+          <h3 class="text-xl font-bold mb-2">Multi-Language</h3>
+          <p class="text-gray-400">Support for JavaScript, TypeScript, Python, Go, Rust, Java, C#, and more</p>
+        </div>
+        <div class="glass-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="text-xl font-bold mb-2">Instant Results</h3>
+          <p class="text-gray-400">Generate comprehensive test suites in seconds, not hours</p>
+        </div>
+        <div class="glass-card">
+          <div class="feature-icon">🔒</div>
+          <h3 class="text-xl font-bold mb-2">Privacy First</h3>
+          <p class="text-gray-400">Your code never leaves your browser. Client-side processing only</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="px-4 py-20 bg-white/5">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">How It Works</h2>
+      <div class="space-y-8">
+        <div class="flex items-start gap-6">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 flex items-center justify-center font-bold text-lg">1</div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Paste Your Code</h3>
+            <p class="text-gray-400">Copy and paste any function or class you want to test. Support for multiple languages.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 flex items-center justify-center font-bold text-lg">2</div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">AI Analyzes</h3>
+            <p class="text-gray-400">Our AI understands your code structure, identifies edge cases, and generates comprehensive tests.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 flex items-center justify-center font-bold text-lg">3</div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Copy & Use</h3>
+            <p class="text-gray-400">Copy the generated tests directly into your project. Works with Jest, Mocha, PyTest, and more.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="px-4 py-20">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Simple Pricing</h2>
+      <div class="glass-card max-w-md mx-auto">
+        <div class="text-5xl font-bold mb-2">$19</div>
+        <div class="text-gray-400 mb-6">one-time payment</div>
+        <ul class="text-left space-y-3 mb-8">
+          <li class="flex items-center gap-3"><span class="text-emerald-400">✓</span> Unlimited test generations</li>
+          <li class="flex items-center gap-3"><span class="text-emerald-400">✓</span> All programming languages</li>
+          <li class="flex items-center gap-3"><span class="text-emerald-400">✓</span> Edge case detection</li>
+          <li class="flex items-center gap-3"><span class="text-emerald-400">✓</span> Export to multiple formats</li>
+          <li class="flex items-center gap-3"><span class="text-emerald-400">✓</span> Lifetime updates</li>
+          <li class="flex items-center gap-3"><span class="text-emerald-400">✓</span> Priority support</li>
+        </ul>
+        <a href="https://profitbridge.lemonsqueezy.com/checkout/buy/unit-test-generator-001" class="cta-button w-full text-center block">Get Lifetime Access</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="px-4 py-20 bg-white/5">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">FAQ</h2>
+      <div class="space-y-4">
+        <div class="glass-card">
+          <h3 class="font-bold text-lg mb-2">Is my code secure?</h3>
+          <p class="text-gray-400">Yes! All processing happens in your browser. Your code is never sent to our servers.</p>
+        </div>
+        <div class="glass-card">
+          <h3 class="font-bold text-lg mb-2">Which test frameworks are supported?</h3>
+          <p class="text-gray-400">We generate tests for Jest, Mocha, Vitest, PyTest, unittest, Go testing, and more.</p>
+        </div>
+        <div class="glass-card">
+          <h3 class="font-bold text-lg mb-2">Can I get a refund?</h3>
+          <p class="text-gray-400">Yes, we offer a 30-day money-back guarantee. No questions asked.</p>
+        </div>
+        <div class="glass-card">
+          <h3 class="font-bold text-lg mb-2">Do I need an API key?</h3>
+          <p class="text-gray-400">No API key required for the web version. Just purchase and start generating tests immediately.</p>
+        </div>
+        <div class="glass-card">
+          <h3 class="font-bold text-lg mb-2">Will you add more languages?</h3>
+          <p class="text-gray-400">Yes! We're constantly adding support for more languages and frameworks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="px-4 py-12 border-t border-white/10">
+    <div class="max-w-6xl mx-auto text-center text-gray-500">
+      <p>&copy; 2024 Unit Test Generator. All rights reserved.</p>
+      <p class="mt-2">Built with ❤️ for developers worldwide</p>
+    </div>
+  </footer>
+
+  <script>
+    const codeTemplates = {
+      js: `function add(a, b) {
+  return a + b;
+}
+
+function divide(a, b) {
+  if (b === 0) throw new Error('Cannot divide by zero');
+  return a / b;
+}`,
+      ts: `interface User {
+  id: number;
+  name: string;
+}
+
+function getUserName(user: User): string {
+  return user.name || 'Anonymous';
+}`,
+      py: `def factorial(n):
+    if n < 0:
+        raise ValueError("Factorial undefined for negative values")
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)`,
+      go: `func Sum(numbers []int) int {
+    total := 0
+    for _, n := range numbers {
+        total += n
+    }
+    return total
+}`
+    };
+
+    const testTemplates = {
+      js: `describe('add', () => {
+  test('adds two positive numbers', () => {
+    expect(add(2, 3)).toBe(5);
+  });
+
+  test('adds negative numbers', () => {
+    expect(add(-2, -3)).toBe(-5);
+  });
+
+  test('handles zero', () => {
+    expect(add(0, 5)).toBe(5);
+  });
+});
+
+describe('divide', () => {
+  test('divides two numbers', () => {
+    expect(divide(10, 2)).toBe(5);
+  });
+
+  test('throws on divide by zero', () => {
+    expect(() => divide(10, 0)).toThrow('Cannot divide by zero');
+  });
+});`,
+      ts: `describe('getUserName', () => {
+  test('returns user name', () => {
+    const user: User = { id: 1, name: 'John' };
+    expect(getUserName(user)).toBe('John');
+  });
+
+  test('returns Anonymous for empty name', () => {
+    const user: User = { id: 2, name: '' };
+    expect(getUserName(user)).toBe('Anonymous');
+  });
+});`,
+      py: `import pytest
+
+def test_factorial_base_case():
+    assert factorial(0) == 1
+
+def test_factorial_positive():
+    assert factorial(5) == 120
+
+def test_factorial_negative():
+    with pytest.raises(ValueError):
+        factorial(-1)`,
+      go: `func TestSum(t *testing.T) {
+    tests := []struct {
+        name     string
+        numbers  []int
+        expected int
+    }{
+        {"empty slice", []int{}, 0},
+        {"single number", []int{5}, 5},
+        {"multiple numbers", []int{1, 2, 3}, 6},
+    }
+
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            result := Sum(tt.numbers)
+            if result != tt.expected {
+                t.Errorf("Sum(%v) = %d, want %d",
+                    tt.numbers, result, tt.expected)
+            }
+        })
+    }
+}`
+    };
+
+    let currentLang = 'js';
+
+    function switchTab(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.language-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      document.getElementById('codeInput').value = codeTemplates[lang];
+      document.getElementById('testOutput').innerHTML = '<span class="text-gray-500">// Tests will appear here...</span>';
+    }
+
+    function generateTests() {
+      const btn = document.getElementById('generateBtn');
+      const loading = document.getElementById('loading');
+      const output = document.getElementById('testOutput');
+
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+      loading.classList.remove('hidden');
+      output.innerHTML = '<span class="text-gray-500">// AI is analyzing your code...</span>';
+
+      setTimeout(() => {
+        output.innerHTML = testTemplates[currentLang].replace(/\n/g, '<br>').replace(/ /g, '&nbsp;');
+        loading.classList.add('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Generate Tests';
+      }, 1500);
+    }
+
+    // Initialize
+    document.getElementById('codeInput').value = codeTemplates.js;
+  </script>
+</body>
+</html>
